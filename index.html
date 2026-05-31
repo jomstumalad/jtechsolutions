@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="JoseTech Solutions — Fast & Reliable IT Solutions. Computer repair, CCTV installation, network setup, and more in Metro Manila. Call 0993 184 4284."/>
+<meta name="keywords" content="computer repair Manila, CCTV installation Pasig, network setup BGC, printer repair Metro Manila, IT support home"/>
+<meta property="og:title" content="JoseTech Solutions — Fast & Reliable IT Solutions"/>
+<meta property="og:description" content="Your local IT expert in Metro Manila. Computer repair, CCTV, network setup, and more. NC II certified."/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+<title>JoseTech Solutions — Fast & Reliable IT Solutions</title>
+<style>
+:root{
+  --bg:#0a0f0a;--bg2:#0f160f;--bg3:#141e14;--bg4:#192319;
+  --border:rgba(132,204,22,0.12);--border2:rgba(132,204,22,0.25);
+  --lime:#84cc16;--lime2:#a3e635;--lime3:rgba(132,204,22,0.08);
+  --text:#f0f7e8;--muted:#6b7e5a;--muted2:#9aad84;
+  --card:#0f1a0f;--success:#22c55e;--orange:#fb923c;
+}
+[data-theme=light]{
+  --bg:#f4f9ee;--bg2:#ffffff;--bg3:#eaf3dc;--bg4:#ddecc8;
+  --border:rgba(77,124,15,0.15);--border2:rgba(77,124,15,0.28);
+  --lime:#4d7c0f;--lime2:#65a30d;--lime3:rgba(77,124,15,0.07);
+  --text:#111a06;--muted:#6b7e5a;--muted2:#4a5e35;--card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;transition:background .3s,color .3s}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--lime);border-radius:2px}
+.code{font-family:'Fira Code',monospace}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.section{padding:96px 0}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:'Fira Code',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+.tag::before{content:'//';opacity:.5}
+h2.title{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:14px}
+.sub{font-size:15px;color:var(--muted2);line-height:1.8;max-width:500px}
+.rev{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.rev.in{opacity:1;transform:none}
+.rev-l{opacity:0;transform:translateX(-20px);transition:opacity .55s ease,transform .55s ease}
+.rev-l.in{opacity:1;transform:none}
+.rev-r{opacity:0;transform:translateX(20px);transition:opacity .55s ease,transform .55s ease}
+.rev-r.in{opacity:1;transform:none}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;align-items:center;transition:all .35s;border-bottom:1px solid transparent}
+#nav.sc{background:rgba(10,15,10,.93);backdrop-filter:blur(18px);border-color:var(--border)}
+[data-theme=light] #nav.sc{background:rgba(244,249,238,.93)}
+.ni{display:flex;align-items:center;justify-content:space-between;width:100%}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-badge{width:34px;height:34px;background:var(--lime);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#0a0f0a;font-family:'Fira Code',monospace;flex-shrink:0}
+.logo-text{font-weight:800;font-size:15px;color:var(--text);letter-spacing:-.3px;line-height:1.1}
+.logo-text span{color:var(--lime)}
+.logo-sub{font-size:9px;color:var(--muted);letter-spacing:1px;font-family:'Fira Code',monospace}
+.nl{display:flex;gap:4px;align-items:center}
+.nl a{font-size:13px;font-weight:600;color:var(--muted2);text-decoration:none;padding:6px 11px;border-radius:8px;transition:all .2s}
+.nl a:hover{color:var(--text);background:var(--lime3)}
+.nbtn{background:var(--lime);color:#0a0f0a;font-size:13px;font-weight:700;padding:8px 18px;border-radius:8px;text-decoration:none;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.nbtn:hover{background:var(--lime2);transform:translateY(-1px)}
+.ntheme{background:none;border:1px solid var(--border2);padding:7px 10px;border-radius:8px;cursor:pointer;color:var(--muted2);font-size:14px;transition:all .2s;margin-left:4px}
+.ntheme:hover{color:var(--lime);border-color:var(--lime)}
+.ham{display:none;background:none;border:1px solid var(--border2);padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--muted2);font-size:18px}
+.mob{display:none;position:fixed;top:62px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:14px 24px;flex-direction:column;gap:4px;z-index:199}
+.mob.open{display:flex}
+.mob a{font-size:14px;color:var(--muted2);text-decoration:none;padding:9px 12px;border-radius:8px;transition:all .2s;font-weight:500}
+.mob a:hover{background:var(--lime3);color:var(--lime)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:62px;position:relative;overflow:hidden}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 65% 45%,rgba(132,204,22,.05) 0%,transparent 65%)}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:44px 44px;opacity:.6}
+.hglow{position:absolute;bottom:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(132,204,22,.06) 0%,transparent 65%)}
+.hbadge{display:inline-flex;align-items:center;gap:8px;background:var(--lime3);border:1px solid var(--border2);padding:6px 14px;border-radius:20px;font-size:12px;font-family:'Fira Code',monospace;color:var(--lime);margin-bottom:24px}
+.hbadge .pulse{width:6px;height:6px;background:var(--success);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+h1.ht{font-size:clamp(38px,6vw,68px);font-weight:800;letter-spacing:-2px;line-height:1.02;margin-bottom:22px}
+h1.ht .accent{color:var(--lime)}
+.hsub{font-size:17px;color:var(--muted2);max-width:500px;line-height:1.75;margin-bottom:38px;font-weight:400}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px}
+.btn-main{background:var(--lime);color:#0a0f0a;font-weight:700;font-size:14px;padding:13px 26px;border-radius:10px;border:none;cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-main:hover{background:var(--lime2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(132,204,22,.25)}
+.btn-ghost{background:transparent;color:var(--text);font-weight:600;font-size:14px;padding:12px 26px;border-radius:10px;border:1px solid var(--border2);cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.htrust{display:flex;gap:20px;flex-wrap:wrap}
+.htrust-item{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted2)}
+.ck{color:var(--lime);font-weight:700}
+.hvisual{position:absolute;right:-20px;top:50%;transform:translateY(-50%);width:380px;display:flex;flex-direction:column;gap:10px;opacity:.85}
+.hcard{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.hcard-icon{font-size:20px}
+.hcard-info{flex:1}
+.hcard-title{font-size:13px;font-weight:700}
+.hcard-sub{font-size:11px;color:var(--muted2);font-family:'Fira Code',monospace}
+.hcard-status{font-size:10px;font-family:'Fira Code',monospace;padding:3px 8px;border-radius:4px;font-weight:500}
+.s-done{background:rgba(34,197,94,.12);color:var(--success);border:1px solid rgba(34,197,94,.2)}
+.s-live{background:rgba(132,204,22,.12);color:var(--lime);border:1px solid rgba(132,204,22,.2)}
+.s-prog{background:rgba(251,146,60,.12);color:var(--orange);border:1px solid rgba(251,146,60,.2)}
+
+/* STATS */
+#stats{padding:0;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.srow{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.scell{background:var(--bg2);padding:36px 20px;text-align:center;transition:background .2s}
+.scell:hover{background:var(--bg3)}
+.snum{font-size:38px;font-weight:800;color:var(--lime);letter-spacing:-1px;line-height:1}
+.slbl{font-size:13px;color:var(--muted2);margin-top:5px;font-weight:500}
+
+/* SERVICES */
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:52px}
+.srv-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px 24px;transition:all .3s;cursor:default;position:relative;overflow:hidden}
+.srv-card::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 100% 80% at 0% 100%,var(--lime3),transparent);opacity:0;transition:opacity .35s}
+.srv-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.3)}
+.srv-card:hover::after{opacity:1}
+.srv-icon{width:50px;height:50px;border-radius:12px;background:var(--lime3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;transition:transform .3s;position:relative;z-index:1}
+.srv-card:hover .srv-icon{transform:scale(1.1) rotate(-3deg)}
+.srv-name{font-size:16px;font-weight:700;margin-bottom:7px;position:relative;z-index:1}
+.srv-desc{font-size:13.5px;color:var(--muted2);line-height:1.7;position:relative;z-index:1}
+.srv-price{margin-top:16px;font-family:'Fira Code',monospace;font-size:13px;color:var(--lime);font-weight:500;position:relative;z-index:1}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:52px}
+.why-feats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wfeat{padding:20px;border:1px solid var(--border);border-radius:12px;transition:all .25s}
+.wfeat:hover{border-color:var(--border2);transform:translateY(-2px)}
+.wfeat-icon{font-size:26px;margin-bottom:10px}
+.wfeat-t{font-size:14px;font-weight:700;margin-bottom:4px}
+.wfeat-d{font-size:12.5px;color:var(--muted2);line-height:1.6}
+.why-visual{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:24px}
+.wv-title{font-family:'Fira Code',monospace;font-size:11px;color:var(--lime);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+.wv-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:var(--bg4);border:1px solid var(--border);margin-bottom:10px}
+.wv-emoji{font-size:18px;width:36px;text-align:center}
+.wv-info{flex:1}
+.wv-name{font-size:13px;font-weight:600}
+.wv-detail{font-size:11px;color:var(--muted2);font-family:'Fira Code',monospace}
+.wv-badge{font-size:10px;font-family:'Fira Code',monospace;padding:3px 8px;border-radius:4px}
+
+/* PRICING */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:52px}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all .3s;position:relative}
+.pcard.popular{border-color:var(--lime);background:var(--bg3)}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.pop-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--lime);color:#0a0f0a;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;font-family:'Fira Code',monospace;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.p-name{font-size:14px;font-weight:600;color:var(--muted2);margin-bottom:8px;font-family:'Fira Code',monospace;text-transform:uppercase;letter-spacing:1px}
+.p-price{font-size:36px;font-weight:800;letter-spacing:-1px;margin-bottom:4px}
+.p-sub{font-size:12.5px;color:var(--muted);margin-bottom:20px}
+.p-feats{display:flex;flex-direction:column;gap:9px;margin-bottom:24px}
+.p-feat{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--muted2)}
+.p-btn{width:100%;background:transparent;border:1px solid var(--border2);border-radius:10px;padding:11px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;color:var(--text);cursor:pointer;transition:all .2s}
+.p-btn:hover,.pcard.popular .p-btn{background:var(--lime);color:#0a0f0a;border-color:var(--lime)}
+
+/* PORTFOLIO */
+.port-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:52px}
+.port-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .3s;cursor:pointer}
+.port-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.port-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:56px}
+.port-body{padding:18px 20px}
+.port-cat{font-size:10px;font-family:'Fira Code',monospace;color:var(--lime);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.port-title{font-size:15px;font-weight:700;margin-bottom:5px}
+.port-desc{font-size:13px;color:var(--muted2);line-height:1.6}
+.port-meta{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.port-loc{font-size:12px;color:var(--muted);font-family:'Fira Code',monospace}
+.port-tag{font-size:10px;padding:3px 8px;border-radius:4px;font-family:'Fira Code',monospace}
+
+/* TESTIMONIALS */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:52px}
+.tcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px;transition:all .25s}
+.tcard:hover{border-color:var(--border2);transform:translateY(-3px)}
+.tstars{color:var(--lime);font-size:14px;letter-spacing:2px;margin-bottom:14px}
+.tquote{font-size:14px;color:var(--muted2);line-height:1.75;margin-bottom:18px;font-style:italic}
+.tquote::before{content:'"';font-size:44px;line-height:.4;display:block;color:var(--border2);margin-bottom:10px}
+.tauthor{display:flex;align-items:center;gap:11px;border-top:1px solid var(--border);padding-top:16px}
+.tavatar{width:36px;height:36px;border-radius:50%;background:var(--lime3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.tname{font-size:14px;font-weight:700}
+.trole{font-size:12px;color:var(--muted);font-family:'Fira Code',monospace}
+
+/* BOOKING */
+.book-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:52px;align-items:start;margin-top:52px}
+.book-info h3{font-size:20px;font-weight:700;margin-bottom:10px}
+.book-info p{font-size:14px;color:var(--muted2);line-height:1.8;margin-bottom:24px}
+.binfo-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+.binfo-icon{width:38px;height:38px;border-radius:8px;background:var(--lime3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.binfo-l{font-size:10px;font-family:'Fira Code',monospace;color:var(--lime);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.binfo-v{font-size:13.5px;color:var(--muted2)}
+.bform{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:28px}
+.fg{margin-bottom:18px}
+.fl{font-size:10px;font-family:'Fira Code',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
+.fi{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:10px 13px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .25s}
+.fi:focus{border-color:var(--lime)}
+.fi::placeholder{color:var(--muted)}
+textarea.fi{resize:vertical;min-height:90px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fsub{width:100%;background:var(--lime);color:#0a0f0a;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;padding:13px;border:none;border-radius:10px;cursor:pointer;transition:all .2s}
+.fsub:hover{background:var(--lime2);transform:translateY(-1px)}
+.fsuccess{text-align:center;padding:36px 16px}
+
+/* FAQ */
+.faq-wrap{max-width:720px;margin:52px auto 0}
+.faq-list{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--card)}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item:last-child{border-bottom:none}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;color:var(--text);transition:background .2s}
+.faq-q:hover{background:var(--bg3)}
+.faq-ch{font-size:18px;color:var(--lime);transition:transform .3s;flex-shrink:0}
+.faq-ch.op{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s ease;font-size:13.5px;color:var(--muted2);line-height:1.8;padding:0 22px}
+.faq-a.op{max-height:180px;padding:0 22px 18px}
+
+/* CONTACT */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;margin-top:52px}
+.citem{display:flex;gap:14px;margin-bottom:22px;align-items:flex-start}
+.cicon{width:42px;height:42px;border-radius:10px;background:var(--lime3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.cl{font-size:10px;font-family:'Fira Code',monospace;color:var(--lime);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.cv{font-size:14px;color:var(--muted2);line-height:1.6}
+.map-ph{width:100%;height:300px;background:var(--bg3);border:1px solid var(--border);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:52px 0 28px}
+.fg-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.ft-desc{font-size:13.5px;color:var(--muted2);line-height:1.8;max-width:220px;margin:10px 0 18px}
+.ft-socs{display:flex;gap:8px}
+.ft-soc{width:34px;height:34px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:all .2s;text-decoration:none;color:var(--muted2)}
+.ft-soc:hover{border-color:var(--lime);background:var(--lime3);color:var(--lime)}
+.ft-title{font-size:10px;font-family:'Fira Code',monospace;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:16px}
+.ft-link{display:block;font-size:13.5px;color:var(--muted2);text-decoration:none;margin-bottom:9px;transition:color .2s}
+.ft-link:hover{color:var(--lime)}
+.ft-bot{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.ft-copy{font-size:12.5px;color:var(--muted)}
+.ft-code{font-size:12px;font-family:'Fira Code',monospace;color:var(--muted)}
+
+/* FLOAT */
+.float-group{position:fixed;bottom:24px;right:24px;z-index:300;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fb{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;border:none;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.fb:hover{transform:scale(1.1)}
+.fb-wa{background:#25d366}
+.fb-msg{background:#0084ff}
+.fb-top{background:var(--lime);color:#0a0f0a}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;align-items:center;justify-content:center;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:32px;width:100%;max-width:480px;position:relative;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:1px solid var(--border);border-radius:6px;padding:5px 9px;cursor:pointer;color:var(--muted2);font-size:14px;transition:all .2s}
+.modal-close:hover{border-color:var(--lime);color:var(--lime)}
+
+@media(max-width:900px){.hvisual{display:none}.ham{display:flex}.nl,.nbtn{display:none}}
+@media(max-width:768px){.why-grid,.book-wrap,.cgrid{grid-template-columns:1fr;gap:36px}.why-feats{grid-template-columns:1fr 1fr}.fg-grid{grid-template-columns:1fr 1fr;gap:32px}.frow{grid-template-columns:1fr}}
+@media(max-width:600px){.srow{grid-template-columns:repeat(2,1fr)}.fg-grid{grid-template-columns:1fr;gap:28px}.why-feats{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- FLOATING BUTTONS -->
+<div class="float-group">
+  <button class="fb fb-wa" title="WhatsApp" onclick="window.open('https://wa.me/639931844284','_blank')">💬</button>
+  <button class="fb fb-msg" title="Messenger" onclick="window.open('https://m.me/josetech','_blank')">📨</button>
+  <button class="fb fb-top" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+</div>
+
+<!-- SERVICE MODAL -->
+<div class="modal-bg" id="serviceModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="tag">Request Service</div>
+    <h3 style="font-size:22px;font-weight:800;margin-bottom:6px">Book a Technician</h3>
+    <p style="font-size:13px;color:var(--muted2);margin-bottom:20px">We'll confirm your appointment within 1 hour.</p>
+    <div id="modalFields">
+      <div class="fg"><label class="fl">Your Name</label><input class="fi" type="text" placeholder="Juan dela Cruz" id="mn"/></div>
+      <div class="fg"><label class="fl">Contact Number</label><input class="fi" type="tel" placeholder="09XX XXX XXXX" id="mp"/></div>
+      <div class="fg"><label class="fl">Service Needed</label><select class="fi" id="ms" style="cursor:pointer;background:var(--bg2)"><option>Computer Repair</option><option>Printer Troubleshooting</option><option>CCTV Installation</option><option>Network Setup</option><option>WiFi Optimization</option><option>IT Home Support</option></select></div>
+      <div class="fg"><label class="fl">Preferred Date</label><input class="fi" type="date" id="md"/></div>
+      <div class="fg"><label class="fl">Message</label><textarea class="fi" id="mm" rows="3" placeholder="Describe your issue briefly..."></textarea></div>
+      <button class="fsub" onclick="submitModal()">Confirm Booking →</button>
+    </div>
+    <div id="modalSuccess" style="display:none;text-align:center;padding:24px 0"><div style="font-size:40px;margin-bottom:12px">✅</div><h4 style="font-size:18px;font-weight:700;margin-bottom:6px">Booking Received!</h4><p style="font-size:13px;color:var(--muted2)">We'll contact you within 1 hour to confirm your appointment.</p></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+<div class="container ni">
+  <a href="#" class="logo"><div class="logo-badge">JT</div><div><div class="logo-text">Jose<span>Tech</span></div><div class="logo-sub">Solutions</div></div></a>
+  <div class="nl">
+    <a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#portfolio">Work</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    <button class="ntheme" id="themeBtn" onclick="toggleTheme()">🌙</button>
+    <a href="#" class="nbtn" onclick="openModal();return false">Book Service</a>
+  </div>
+  <button class="ham" onclick="toggleMob()">☰</button>
+</div>
+</nav>
+<div class="mob" id="mobNav">
+  <a href="#services" onclick="closeMob()">Services</a><a href="#pricing" onclick="closeMob()">Pricing</a><a href="#portfolio" onclick="closeMob()">Work</a><a href="#faq" onclick="closeMob()">FAQ</a><a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="#" onclick="openModal();closeMob();return false" style="color:var(--lime);font-weight:700">📅 Book a Service</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hbg"></div><div class="hgrid"></div><div class="hglow"></div>
+  <div class="container" style="position:relative;z-index:2;padding-top:72px;padding-bottom:72px">
+    <div style="max-width:600px">
+      <div class="hbadge"><span class="pulse"></span> Available now · Serving Metro Manila</div>
+      <h1 class="ht">Fast & Reliable<br><span class="accent">IT Solutions</span><br>for Everyone</h1>
+      <p class="hsub">From broken computers to full network setups — JoseTech comes to you, fixes it fast, and does it right. No jargon, no overcharging.</p>
+      <div class="hbtns">
+        <button class="btn-main" onclick="openModal()">📅 Book a Service</button>
+        <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+      </div>
+      <div class="htrust">
+        <div class="htrust-item"><span class="ck">✓</span> Same-day response</div>
+        <div class="htrust-item"><span class="ck">✓</span> Affordable flat rates</div>
+        <div class="htrust-item"><span class="ck">✓</span> 1-year warranty</div>
+      </div>
+    </div>
+  </div>
+  <div class="hvisual">
+    <div class="hcard"><div class="hcard-icon">🖥️</div><div class="hcard-info"><div class="hcard-title">PC Repair — Makati</div><div class="hcard-sub">Motherboard replaced</div></div><span class="hcard-status s-done">Done ✓</span></div>
+    <div class="hcard"><div class="hcard-icon">📡</div><div class="hcard-info"><div class="hcard-title">Network Setup — BGC</div><div class="hcard-sub">10-node office LAN</div></div><span class="hcard-status s-done">Done ✓</span></div>
+    <div class="hcard"><div class="hcard-icon">📷</div><div class="hcard-info"><div class="hcard-title">CCTV Install — Pasig</div><div class="hcard-sub">8-camera system</div></div><span class="hcard-status s-prog">In Progress</span></div>
+    <div class="hcard"><div class="hcard-icon">🖨️</div><div class="hcard-info"><div class="hcard-title">Printer Fix — QC</div><div class="hcard-sub">Head cleaning + driver</div></div><span class="hcard-status s-live">Scheduled</span></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" style="padding:0">
+  <div class="srow">
+    <div class="scell rev"><div class="snum"><span class="ctr" data-t="350">0</span>+</div><div class="slbl">Devices Repaired</div></div>
+    <div class="scell rev" style="transition-delay:.1s"><div class="snum"><span class="ctr" data-t="5">0</span>yr</div><div class="slbl">In Business</div></div>
+    <div class="scell rev" style="transition-delay:.2s"><div class="snum"><span class="ctr" data-t="98">0</span>%</div><div class="slbl">Satisfaction Rate</div></div>
+    <div class="scell rev" style="transition-delay:.3s"><div class="snum">24/7</div><div class="slbl">Support Available</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="rev"><div class="tag">What we do</div><h2 class="title">Services we offer</h2><p class="sub">Hands-on technical solutions for homes and businesses across Metro Manila.</p></div>
+    <div class="srv-grid">
+      <div class="srv-card rev"><div class="srv-icon">🖥️</div><div class="srv-name">Computer Repair</div><div class="srv-desc">Hardware diagnostics, virus removal, OS reinstall, data recovery, and component replacement for desktops and laptops.</div><div class="srv-price">// From ₱500</div></div>
+      <div class="srv-card rev" style="transition-delay:.08s"><div class="srv-icon">🖨️</div><div class="srv-name">Printer Troubleshooting</div><div class="srv-desc">Head cleaning, driver installation, paper jam repair, and ink system maintenance for all major printer brands.</div><div class="srv-price">// From ₱350</div></div>
+      <div class="srv-card rev" style="transition-delay:.16s"><div class="srv-icon">📷</div><div class="srv-name">CCTV Installation</div><div class="srv-desc">Full CCTV system design, camera mounting, DVR/NVR configuration, and remote viewing setup for home or office.</div><div class="srv-price">// From ₱2,500</div></div>
+      <div class="srv-card rev" style="transition-delay:.24s"><div class="srv-icon">📡</div><div class="srv-name">Network Setup</div><div class="srv-desc">LAN/WAN configuration, structured cabling, switch and router setup, and network security hardening.</div><div class="srv-price">// From ₱1,200</div></div>
+      <div class="srv-card rev" style="transition-delay:.32s"><div class="srv-icon">📶</div><div class="srv-name">WiFi Optimization</div><div class="srv-desc">Signal analysis, router placement, extender setup, mesh network installation, and ISP troubleshooting.</div><div class="srv-price">// From ₱400</div></div>
+      <div class="srv-card rev" style="transition-delay:.4s"><div class="srv-icon">🏠</div><div class="srv-name">IT Home Support</div><div class="srv-desc">On-site tech assistance for any home IT issue — smart TVs, printers, routers, PCs, and peripheral devices.</div><div class="srv-price">// From ₱300/hr</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="section" style="background:var(--bg2)">
+  <div class="container">
+    <div class="why-grid">
+      <div class="rev-l">
+        <div class="tag">Why JoseTech</div>
+        <h2 class="title">Your local tech<br>expert, on call</h2>
+        <p class="sub" style="margin-bottom:28px">No big company delays, no overpriced quotes. Just a reliable technician who shows up, listens, and gets it done right.</p>
+        <div class="why-feats">
+          <div class="wfeat"><div class="wfeat-icon">⚡</div><div class="wfeat-t">Fast Response</div><div class="wfeat-d">Same-day or next-day appointments available</div></div>
+          <div class="wfeat"><div class="wfeat-icon">💰</div><div class="wfeat-t">Affordable Rates</div><div class="wfeat-d">Flat rates, no hidden fees, no surprise charges</div></div>
+          <div class="wfeat"><div class="wfeat-icon">🎓</div><div class="wfeat-t">NC II Certified</div><div class="wfeat-d">TESDA-certified technician with real experience</div></div>
+          <div class="wfeat"><div class="wfeat-icon">🛡️</div><div class="wfeat-t">1-Year Warranty</div><div class="wfeat-d">All repairs covered — we stand behind our work</div></div>
+        </div>
+      </div>
+      <div class="rev-r">
+        <div class="why-visual">
+          <div class="wv-title">// Recent Jobs</div>
+          <div class="wv-item"><div class="wv-emoji">🖥️</div><div class="wv-info"><div class="wv-name">PC Repair — Brgy. Kapitolyo</div><div class="wv-detail">PSU replacement · 2h job</div></div><span class="wv-badge s-done">✓ Done</span></div>
+          <div class="wv-item"><div class="wv-emoji">📷</div><div class="wv-info"><div class="wv-name">4-cam CCTV — Ortigas</div><div class="wv-detail">IP cameras + NVR setup</div></div><span class="wv-badge s-done">✓ Done</span></div>
+          <div class="wv-item"><div class="wv-emoji">📡</div><div class="wv-info"><div class="wv-name">Office Network — Taguig</div><div class="wv-detail">15-node LAN · patch panel</div></div><span class="wv-badge s-done">✓ Done</span></div>
+          <div class="wv-item"><div class="wv-emoji">🖨️</div><div class="wv-info"><div class="wv-name">Epson L3210 — Home</div><div class="wv-detail">Head cleaning + ink refill</div></div><span class="wv-badge s-prog">In Progress</span></div>
+          <div style="margin-top:16px;padding:12px 14px;border-radius:10px;background:rgba(132,204,22,.06);border:1px solid rgba(132,204,22,.15);display:flex;align-items:center;gap:10px"><span style="color:var(--success);font-size:11px">●</span><span style="font-size:12.5px;color:var(--muted2)">Jose is available today · Book now and get ₱100 off first visit</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section">
+  <div class="container">
+    <div style="text-align:center" class="rev"><div class="tag" style="justify-content:center;display:inline-flex">Pricing</div><h2 class="title">Simple, honest pricing</h2><p class="sub" style="margin:0 auto">No hidden fees. Starting rates shown — complex jobs quoted before work begins.</p></div>
+    <div class="price-grid">
+      <div class="pcard rev"><div class="p-name">Basic</div><div class="p-price">₱<span>500</span></div><div class="p-sub">Per service visit</div><div class="p-feats"><div class="p-feat"><span class="ck">✓</span> Diagnostics & assessment</div><div class="p-feat"><span class="ck">✓</span> Software troubleshooting</div><div class="p-feat"><span class="ck">✓</span> Virus removal</div><div class="p-feat"><span class="ck">✓</span> Driver installation</div><div class="p-feat" style="opacity:.4"><span>✕</span> Hardware repair</div><div class="p-feat" style="opacity:.4"><span>✕</span> Network setup</div></div><button class="p-btn" onclick="openModal()">Book Basic</button></div>
+      <div class="pcard popular rev" style="transition-delay:.1s"><div class="pop-badge">⭐ Most Popular</div><div class="p-name">Standard</div><div class="p-price">₱<span>1,200</span></div><div class="p-sub">Per service visit</div><div class="p-feats"><div class="p-feat"><span class="ck">✓</span> Everything in Basic</div><div class="p-feat"><span class="ck">✓</span> Hardware component repair</div><div class="p-feat"><span class="ck">✓</span> OS reinstall & setup</div><div class="p-feat"><span class="ck">✓</span> Network configuration</div><div class="p-feat"><span class="ck">✓</span> 3-month warranty</div><div class="p-feat" style="opacity:.4"><span>✕</span> CCTV / infrastructure</div></div><button class="p-btn" onclick="openModal()">Book Standard</button></div>
+      <div class="pcard rev" style="transition-delay:.2s"><div class="p-name">Pro / Business</div><div class="p-price">₱<span>2,500</span></div><div class="p-sub">Per project (quoted)</div><div class="p-feats"><div class="p-feat"><span class="ck">✓</span> Full network infrastructure</div><div class="p-feat"><span class="ck">✓</span> CCTV system design & install</div><div class="p-feat"><span class="ck">✓</span> Multi-device setup</div><div class="p-feat"><span class="ck">✓</span> Business IT consulting</div><div class="p-feat"><span class="ck">✓</span> 1-year warranty on work</div><div class="p-feat"><span class="ck">✓</span> Priority support</div></div><button class="p-btn" onclick="openModal()">Get a Quote</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section" style="background:var(--bg2)">
+  <div class="container">
+    <div style="text-align:center" class="rev"><div class="tag" style="justify-content:center;display:inline-flex">Portfolio</div><h2 class="title">Completed jobs</h2><p class="sub" style="margin:0 auto">Real work, real clients. A sample of what we've built and repaired.</p></div>
+    <div class="port-grid">
+      <div class="port-card rev"><div class="port-thumb" style="background:linear-gradient(135deg,#0a1f0a,#1a3a0a)">📷</div><div class="port-body"><div class="port-cat">CCTV Installation</div><div class="port-title">8-Camera Security System</div><div class="port-desc">Full outdoor + indoor CCTV for a restaurant in Pasig. NVR with remote mobile viewing.</div><div class="port-meta"><span class="port-loc">📍 Pasig City</span><span class="port-tag s-done">Done ✓</span></div></div></div>
+      <div class="port-card rev" style="transition-delay:.1s"><div class="port-thumb" style="background:linear-gradient(135deg,#0a0f1f,#0a1a3a)">📡</div><div class="port-body"><div class="port-cat">Network Setup</div><div class="port-title">20-Node Office LAN</div><div class="port-desc">Structured cabling, patch panel, 24-port switch, and firewall config for a BPO.</div><div class="port-meta"><span class="port-loc">📍 Mandaluyong</span><span class="port-tag s-done">Done ✓</span></div></div></div>
+      <div class="port-card rev" style="transition-delay:.2s"><div class="port-thumb" style="background:linear-gradient(135deg,#1f0a0a,#3a1a0a)">🖥️</div><div class="port-body"><div class="port-cat">PC Repair</div><div class="port-title">Gaming PC Rebuild</div><div class="port-desc">Motherboard diagnosis, GPU replacement, thermal reapplication, and Windows clean install.</div><div class="port-meta"><span class="port-loc">📍 Quezon City</span><span class="port-tag s-done">Done ✓</span></div></div></div>
+      <div class="port-card rev"><div class="port-thumb" style="background:linear-gradient(135deg,#0f1a0f,#162a16)">📶</div><div class="port-body"><div class="port-cat">WiFi Optimization</div><div class="port-title">Whole-Home Mesh Network</div><div class="port-desc">3-node mesh Wi-Fi 6 system for a 3-storey house. All dead zones eliminated.</div><div class="port-meta"><span class="port-loc">📍 Antipolo</span><span class="port-tag s-done">Done ✓</span></div></div></div>
+      <div class="port-card rev" style="transition-delay:.1s"><div class="port-thumb" style="background:linear-gradient(135deg,#1a100a,#2a1a0a)">🖨️</div><div class="port-body"><div class="port-cat">Printer Repair</div><div class="port-title">Office Printer Fleet</div><div class="port-desc">Maintenance of 5 Epson printers for a school — head cleaning and ink system flush.</div><div class="port-meta"><span class="port-loc">📍 Marikina</span><span class="port-tag s-done">Done ✓</span></div></div></div>
+      <div class="port-card rev" style="transition-delay:.2s"><div class="port-thumb" style="background:linear-gradient(135deg,#0a1a1a,#0a2a2a)">🏠</div><div class="port-body"><div class="port-cat">IT Home Support</div><div class="port-title">Smart Home Setup</div><div class="port-desc">Full home tech setup: router, NAS, smart TV, printer, and WFH workstation config.</div><div class="port-meta"><span class="port-loc">📍 Las Piñas</span><span class="port-tag s-done">Done ✓</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div style="text-align:center" class="rev"><div class="tag" style="justify-content:center;display:inline-flex">Reviews</div><h2 class="title">What clients say</h2></div>
+    <div class="tgrid">
+      <div class="tcard rev"><div class="tstars">★★★★★</div><p class="tquote">Jose fixed my laptop in 2 hours. Didn't overcharge, explained everything clearly, and even cleaned the fan. Highly recommend!</p><div class="tauthor"><div class="tavatar">👩</div><div><div class="tname">Maria Santos</div><div class="trole">// Home Client, QC</div></div></div></div>
+      <div class="tcard rev" style="transition-delay:.1s"><div class="tstars">★★★★★</div><p class="tquote">Set up our entire office network from scratch. Super professional, on time, and the cabling was clean. Will hire again for our second branch.</p><div class="tauthor"><div class="tavatar">👨‍💼</div><div><div class="tname">Ryan Lim</div><div class="trole">// Business Owner, Taguig</div></div></div></div>
+      <div class="tcard rev" style="transition-delay:.2s"><div class="tstars">★★★★★</div><p class="tquote">Our CCTV looks great and I can view it on my phone now. Jose was patient and taught me how to use everything. Very affordable!</p><div class="tauthor"><div class="tavatar">👩‍💼</div><div><div class="tname">Aling Rosa</div><div class="trole">// Sari-sari Store, Pasig</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="section" style="background:var(--bg2)">
+  <div class="container">
+    <div class="rev"><div class="tag">Book a service</div><h2 class="title">Schedule your appointment</h2><p class="sub">Fill out the form and we'll confirm within 1 hour. No deposit required.</p></div>
+    <div class="book-wrap">
+      <div class="book-info rev-l">
+        <h3>How it works</h3>
+        <p>Book online, we confirm fast, and show up at your location. Simple as that.</p>
+        <div class="binfo-item"><div class="binfo-icon">📝</div><div><div class="binfo-l">Step 1</div><div class="binfo-v">Fill out the booking form with your details and service needed</div></div></div>
+        <div class="binfo-item"><div class="binfo-icon">📱</div><div><div class="binfo-l">Step 2</div><div class="binfo-v">We call or text you within 1 hour to confirm your appointment</div></div></div>
+        <div class="binfo-item"><div class="binfo-icon">🔧</div><div><div class="binfo-l">Step 3</div><div class="binfo-v">Jose arrives at your location, diagnoses, and fixes the issue</div></div></div>
+        <div class="binfo-item"><div class="binfo-icon">✅</div><div><div class="binfo-l">Step 4</div><div class="binfo-v">Pay only after the job is done. Warranty included on all repairs</div></div></div>
+      </div>
+      <div class="bform rev-r">
+        <div id="bookForm">
+          <div class="frow">
+            <div class="fg"><label class="fl">Your Name</label><input class="fi" type="text" id="bn" placeholder="Juan dela Cruz"/></div>
+            <div class="fg"><label class="fl">Contact Number</label><input class="fi" type="tel" id="bp" placeholder="09XX XXX XXXX"/></div>
+          </div>
+          <div class="fg"><label class="fl">Service Needed</label><select class="fi" id="bs" style="cursor:pointer;background:var(--bg2)"><option>Computer Repair</option><option>Printer Troubleshooting</option><option>CCTV Installation</option><option>Network Setup</option><option>WiFi Optimization</option><option>IT Home Support</option></select></div>
+          <div class="fg"><label class="fl">Preferred Date</label><input class="fi" type="date" id="bd"/></div>
+          <div class="fg"><label class="fl">Message / Details</label><textarea class="fi" id="bm" placeholder="Describe the issue briefly..." rows="3"></textarea></div>
+          <button class="fsub" onclick="submitBook()">Request Appointment →</button>
+        </div>
+        <div id="bookSuccess" style="display:none" class="fsuccess">
+          <div style="font-size:44px;margin-bottom:14px">📅</div>
+          <h4 style="font-size:20px;font-weight:700;margin-bottom:8px">Booking Received!</h4>
+          <p style="font-size:14px;color:var(--muted2)">We'll contact you within 1 hour to confirm your appointment.</p>
+          <button class="btn-ghost" style="margin-top:20px;width:100%;border-radius:10px;padding:12px" onclick="resetBook()">Book Another Service</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="container">
+    <div style="text-align:center" class="rev"><div class="tag" style="justify-content:center;display:inline-flex">FAQ</div><h2 class="title">Common questions</h2></div>
+    <div class="faq-wrap rev">
+      <div class="faq-list">
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>What areas do you cover?</span><span class="faq-ch">+</span></button><div class="faq-a">We serve all of Metro Manila — Quezon City, Pasig, Taguig, Mandaluyong, Makati, Marikina, Las Piñas, Pateros, and nearby provinces. Travel fee may apply outside NCR.</div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>How fast can you respond?</span><span class="faq-ch">+</span></button><div class="faq-a">We confirm bookings within 1 hour and can often arrive same-day for urgent issues. Standard appointments are scheduled within 24–48 hours.</div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Do you charge if you can't fix it?</span><span class="faq-ch">+</span></button><div class="faq-a">A minimal ₱200 diagnostic fee applies if we cannot fix the issue, to cover travel. This is waived if you proceed with a repair. You'll always know the cost upfront.</div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>What's covered under warranty?</span><span class="faq-ch">+</span></button><div class="faq-a">Hardware repairs: 1-year parts and labor warranty. Software services: 30-day warranty. CCTV and network installations: 1-year service warranty. We stand behind our work.</div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Do you service businesses and homes?</span><span class="faq-ch">+</span></button><div class="faq-a">Absolutely — we serve both. For businesses, we offer priority scheduling, multi-device packages, and ongoing IT support retainer plans. Contact us for a custom quote.</div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>What payment methods do you accept?</span><span class="faq-ch">+</span></button><div class="faq-a">Cash, GCash (0993 184 4284), and bank transfer. Payment is collected only after the job is done to your satisfaction. No deposits required for standard visits.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section" style="background:var(--bg2)">
+  <div class="container">
+    <div class="rev"><div class="tag">Contact</div><h2 class="title">Get in touch</h2><p class="sub">Prefer to reach out directly? Here's how to find us.</p></div>
+    <div class="cgrid">
+      <div class="rev-l">
+        <div class="citem"><div class="cicon">📞</div><div><div class="cl">Phone / GCash</div><div class="cv">0993 184 4284<br>Available 8AM–9PM daily</div></div></div>
+        <div class="citem"><div class="cicon">✉</div><div><div class="cl">Email</div><div class="cv">josemari.tumalad@gmail.com<br>Reply within 4 hours</div></div></div>
+        <div class="citem"><div class="cicon">💬</div><div><div class="cl">Messenger / WhatsApp</div><div class="cv">Message us anytime — fastest response</div></div></div>
+        <div class="citem"><div class="cicon">📍</div><div><div class="cl">Service Area</div><div class="cv">All of Metro Manila<br>Pateros, Taguig, BGC, Pasig & nearby</div></div></div>
+        <div style="margin-top:20px;padding:16px;border-radius:12px;background:var(--lime3);border:1px solid var(--border2)">
+          <div style="font-size:12px;font-family:'Fira Code',monospace;color:var(--lime);margin-bottom:6px">// Business Hours</div>
+          <div style="font-size:13.5px;color:var(--muted2);line-height:1.9">Mon–Sat: 8AM – 8PM<br>Sunday: 9AM – 5PM<br><span style="color:var(--success)">● Emergency calls accepted 24/7</span></div>
+        </div>
+      </div>
+      <div class="rev-r">
+        <div class="map-ph"><span style="font-size:40px">🗺</span><span style="font-family:'Fira Code',monospace;font-size:14px;color:var(--lime)">Metro Manila</span><span style="font-size:12px;color:var(--muted)">Embed Google Maps here</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="fg-grid">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:0">
+          <div class="logo-badge">JT</div>
+          <div><div class="logo-text">Jose<span>Tech</span> Solutions</div><div class="logo-sub">Your local IT expert</div></div>
+        </div>
+        <p class="ft-desc">Fast, reliable, and affordable IT services for homes and businesses across Metro Manila. NC II certified technician.</p>
+        <div class="ft-socs"><a class="ft-soc" href="#">f</a><a class="ft-soc" href="#">💬</a><a class="ft-soc" href="#">📨</a></div>
+      </div>
+      <div>
+        <div class="ft-title">Services</div>
+        <a href="#services" class="ft-link">Computer Repair</a><a href="#services" class="ft-link">Printer Repair</a><a href="#services" class="ft-link">CCTV Installation</a><a href="#services" class="ft-link">Network Setup</a><a href="#services" class="ft-link">WiFi Optimization</a>
+      </div>
+      <div>
+        <div class="ft-title">Quick Links</div>
+        <a href="#pricing" class="ft-link">Pricing</a><a href="#portfolio" class="ft-link">Our Work</a><a href="#testimonials" class="ft-link">Reviews</a><a href="#faq" class="ft-link">FAQ</a><a href="#booking" class="ft-link">Book a Service</a>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span class="ft-copy">© 2026 JoseTech Solutions · Jose Mari L. Tumalad · All rights reserved.</span>
+      <span class="ft-code">// 0993 184 4284 · Pateros, Metro Manila</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;document.getElementById('themeBtn').textContent=t==='dark'?'🌙':'☀️'}
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('sc',window.scrollY>50)});
+function toggleMob(){document.getElementById('mobNav').classList.toggle('open')}
+function closeMob(){document.getElementById('mobNav').classList.remove('open')}
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')})},{threshold:0.1});
+document.querySelectorAll('.rev,.rev-l,.rev-r').forEach(el=>obs.observe(el));
+const cobs=new IntersectionObserver(e=>{e.forEach(x=>{if(!x.isIntersecting)return;const el=x.target,t=+el.dataset.t;let c=0;const s=Math.ceil(t/55),ti=setInterval(()=>{c=Math.min(c+s,t);el.textContent=c;if(c>=t)clearInterval(ti)},22);cobs.unobserve(el)})},{threshold:.5});
+document.querySelectorAll('.ctr').forEach(el=>cobs.observe(el));
+function toggleFaq(btn){const item=btn.closest('.faq-item'),a=item.querySelector('.faq-a'),ch=btn.querySelector('.faq-ch'),open=a.classList.contains('op');document.querySelectorAll('.faq-a').forEach(x=>x.classList.remove('op'));document.querySelectorAll('.faq-ch').forEach(x=>x.classList.remove('op'));if(!open){a.classList.add('op');ch.classList.add('op')}}
+function openModal(){document.getElementById('serviceModal').classList.add('open')}
+function closeModal(){document.getElementById('serviceModal').classList.remove('open');document.getElementById('modalSuccess').style.display='none';document.getElementById('modalFields').style.display='block'}
+document.getElementById('serviceModal').addEventListener('click',e=>{if(e.target===document.getElementById('serviceModal'))closeModal()});
+function submitModal(){const n=document.getElementById('mn').value,p=document.getElementById('mp').value;if(!n||!p){alert('Please enter name and contact number.');return;}document.getElementById('modalFields').style.display='none';document.getElementById('modalSuccess').style.display='block'}
+function submitBook(){const n=document.getElementById('bn').value,p=document.getElementById('bp').value;if(!n||!p){alert('Please fill in name and contact number.');return;}document.getElementById('bookForm').style.display='none';document.getElementById('bookSuccess').style.display='block'}
+function resetBook(){document.getElementById('bookForm').style.display='block';document.getElementById('bookSuccess').style.display='none';['bn','bp','bd','bm'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''})}
+</script>
+</body>
+</html>
